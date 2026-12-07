@@ -67,7 +67,10 @@
               <span v-if="s.branch" class="text-[11px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">{{ s.branch.name }}</span>
               <span v-if="s.user" class="text-[11px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full">{{ s.user.name }}</span>
             </div>
-            <button @click="confirmDelete(s)" class="text-[11px] text-red-500 hover:text-red-700 px-2 py-0.5">Hapus</button>
+            <div class="flex items-center gap-2">
+              <button @click="openForm(s)" class="text-[11px] text-primary-600 hover:text-primary-700 px-2 py-0.5">Edit</button>
+              <button @click="confirmDelete(s)" class="text-[11px] text-red-500 hover:text-red-700 px-2 py-0.5">Hapus</button>
+            </div>
           </div>
         </div>
       </div>
@@ -78,7 +81,7 @@
         <div v-if="showForm" class="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div class="fixed inset-0 bg-black/40" @click="showForm = false" />
           <div class="relative bg-white rounded-2xl shadow-xl w-full max-w-sm p-6">
-            <h3 class="text-lg font-semibold text-gray-900 mb-4">Tambah Tukar Uang</h3>
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">{{ editing ? 'Edit' : 'Tambah' }} Tukar Uang</h3>
             <div class="space-y-3">
               <div>
                 <label class="block text-xs font-medium text-gray-700 mb-1">Keterangan</label>
@@ -104,10 +107,14 @@
                 <label class="block text-xs font-medium text-gray-700 mb-1">Jumlah</label>
                 <input v-model="formAmount" type="number" min="1" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none" placeholder="0" />
               </div>
+              <div>
+                <label class="block text-xs font-medium text-gray-700 mb-1">Tanggal</label>
+                <input v-model="formDate" type="date" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none" />
+              </div>
             </div>
             <div class="flex gap-3 mt-6">
               <button @click="showForm = false" class="flex-1 py-2.5 border border-gray-200 rounded-xl text-sm font-medium text-gray-600 hover:bg-gray-50 transition-colors">Batal</button>
-              <button @click="handleSave" :disabled="!formName || !formAmount || formFrom === formTo || saving" class="flex-1 bg-primary-600 text-white py-2.5 rounded-xl text-sm font-semibold hover:bg-primary-700 disabled:opacity-50 transition-colors">
+              <button @click="handleSave" :disabled="!formName || !formAmount || !formDate || formFrom === formTo || saving" class="flex-1 bg-primary-600 text-white py-2.5 rounded-xl text-sm font-semibold hover:bg-primary-700 disabled:opacity-50 transition-colors">
                 {{ saving ? 'Menyimpan...' : 'Simpan' }}
               </button>
             </div>
@@ -156,11 +163,18 @@ const years = Array.from({ length: 10 }, (_, i) => new Date().getFullYear() - i)
 const filterMonth = ref(new Date().getMonth() + 1)
 const filterYear = ref(new Date().getFullYear())
 
+function getToday() {
+  const d = new Date()
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
 const showForm = ref(false)
+const editing = ref<SwitchMoney | null>(null)
 const formName = ref('')
 const formFrom = ref('cash')
 const formTo = ref('cashless')
 const formAmount = ref('')
+const formDate = ref(getToday())
 const saving = ref(false)
 const deletingSwitch = ref<SwitchMoney | null>(null)
 const deleting = ref(false)
@@ -183,26 +197,49 @@ function formatDateTime(dateStr: string) {
   return format(new Date(dateStr), 'dd/MM/yy HH:mm', { locale: id })
 }
 
-function openForm() {
-  formName.value = ''
-  formFrom.value = 'cash'
-  formTo.value = 'cashless'
-  formAmount.value = ''
+function openForm(s?: SwitchMoney) {
+  if (s) {
+    editing.value = s
+    formName.value = s.name
+    formFrom.value = s.from
+    formTo.value = s.to
+    formAmount.value = String(s.amount)
+    formDate.value = format(new Date(s.created_at), 'yyyy-MM-dd')
+  } else {
+    editing.value = null
+    formName.value = ''
+    formFrom.value = 'cash'
+    formTo.value = 'cashless'
+    formAmount.value = ''
+    formDate.value = getToday()
+  }
   showForm.value = true
 }
 
 async function handleSave() {
-  if (!formName.value || !formAmount.value || formFrom.value === formTo.value || !selectedBranch.value) return
+  if (!formName.value || !formAmount.value || !formDate.value || formFrom.value === formTo.value || !selectedBranch.value) return
   saving.value = true
   try {
-    await store.createSwitchMoney({
-      name: formName.value,
-      from: formFrom.value,
-      to: formTo.value,
-      amount: Number(formAmount.value),
-      branch_id: Number(selectedBranch.value),
-    })
+    if (editing.value) {
+      await store.updateSwitchMoney(editing.value.id, {
+        name: formName.value,
+        from: formFrom.value,
+        to: formTo.value,
+        amount: Number(formAmount.value),
+        date: formDate.value,
+      })
+    } else {
+      await store.createSwitchMoney({
+        name: formName.value,
+        from: formFrom.value,
+        to: formTo.value,
+        amount: Number(formAmount.value),
+        branch_id: Number(selectedBranch.value),
+        date: formDate.value,
+      })
+    }
     showForm.value = false
+    await loadSwitches()
   } catch (e: any) {
     alert(e.message || 'Gagal menyimpan')
   } finally {

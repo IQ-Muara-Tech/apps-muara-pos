@@ -17,11 +17,20 @@ export const useSwitchMoneyStore = defineStore('switchMoney', {
         this.loading = false
       }
     },
-    async createSwitchMoney(data: { name: string; from: string; to: string; amount: number; branch_id: number }) {
+    async createSwitchMoney(data: { name: string; from: string; to: string; amount: number; branch_id: number; date?: string }) {
       const { post } = useApi()
       const res: any = await post('/switch-moneys', data)
-      this.switches.unshift(res.data || res)
-      return res.data || res
+      const created = res.data || res
+      this.switches.unshift(created)
+      return created
+    },
+    async updateSwitchMoney(id: number, data: { name: string; from: string; to: string; amount: number; date: string }) {
+      const { put } = useApi()
+      const res: any = await put(`/switch-moneys/${id}`, data)
+      const updated = res.data || res
+      const idx = this.switches.findIndex(s => s.id === id)
+      if (idx !== -1) this.switches[idx] = updated
+      return updated
     },
     async deleteSwitchMoney(id: number) {
       const { del } = useApi()
