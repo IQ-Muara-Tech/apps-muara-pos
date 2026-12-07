@@ -70,7 +70,7 @@
         <div class="flex items-center gap-2.5 shrink-0">
           <NuxtLink
             to="/sales"
-            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 bg-white text-primary-700 hover:bg-primary-50 active:scale-95 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-sm transition-all"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 bg-white dark:bg-white text-primary-700 dark:text-primary-700 hover:bg-primary-50 dark:hover:bg-primary-50 active:scale-95 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-sm transition-all"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
@@ -149,7 +149,7 @@
     <div
       v-if="auth.isKasir"
       class="rounded-2xl border p-4 transition-all"
-      :class="kasirBonusReached ? 'bg-gradient-to-r from-amber-50 via-yellow-50 to-emerald-50 border-amber-200' : 'bg-white border-gray-200'"
+      :class="kasirBonusReached ? 'bg-gradient-to-r from-amber-50 via-yellow-50 to-emerald-50 dark:from-amber-950/50 dark:via-slate-900 dark:to-emerald-950/40 border-amber-200' : 'bg-white border-gray-200'"
     >
       <div class="flex items-center justify-between gap-2 mb-2">
         <div class="flex items-center gap-2">
@@ -445,7 +445,7 @@
     </div>
 
     <!-- Alert Bahan Hampir Habis -->
-    <div v-if="lowStockMaterials.length > 0" class="rounded-2xl border border-rose-200 bg-gradient-to-r from-rose-50/90 via-rose-50/40 to-white p-4">
+    <div v-if="lowStockMaterials.length > 0" class="rounded-2xl border border-rose-200 bg-gradient-to-r from-rose-50/90 via-rose-50/40 to-white dark:from-rose-950/40 dark:via-slate-900 dark:to-slate-900 p-4">
       <div class="flex items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-2">
           <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">

@@ -1,7 +1,7 @@
 <template>
-  <div class="hidden md:flex md:flex-col md:w-60 md:fixed md:inset-y-0 md:bg-white md:border-r md:border-gray-200 md:z-30">
-    <div class="px-6 py-5 border-b border-gray-100">
-      <h1 class="text-lg font-bold text-primary-600">Muara POS</h1>
+  <div class="hidden md:flex md:flex-col md:w-60 md:fixed md:inset-y-0 md:bg-white md:dark:bg-slate-900 md:border-r md:border-gray-200 md:dark:border-slate-800 md:z-30 transition-colors">
+    <div class="px-6 py-5 border-b border-gray-100 dark:border-slate-800">
+      <h1 class="text-lg font-bold text-primary-600 dark:text-primary-400">Muara POS</h1>
     </div>
 
     <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
@@ -10,14 +10,14 @@
         :key="menu.to"
         :to="menu.to"
         class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors"
-        :class="route.path === menu.to ? 'bg-primary-50 text-primary-700' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'"
+        :class="route.path === menu.to ? 'bg-primary-50 text-primary-700 dark:bg-primary-500/15 dark:text-primary-300' : 'text-gray-600 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800 hover:text-gray-900 dark:hover:text-white'"
       >
         <component :is="menu.icon" class="w-5 h-5 flex-shrink-0" />
         <span>{{ menu.label }}</span>
       </NuxtLink>
     </nav>
 
-    <NuxtLink to="/profile" class="px-4 py-4 border-t border-gray-100 flex items-center gap-3 hover:bg-gray-50 transition-colors">
+    <NuxtLink to="/profile" class="px-4 py-4 border-t border-gray-100 dark:border-slate-800 flex items-center gap-3 hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors">
       <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center text-primary-600 font-bold text-sm">
         {{ auth.user?.name?.charAt(0) }}
       </div>

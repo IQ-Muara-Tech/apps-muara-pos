@@ -7,8 +7,16 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: 'Muara POS',
+      meta: [
+        { name: 'theme-color', content: '#109594' }
+      ],
       link: [
         { rel: 'icon', type: 'image/png', href: '/logo/logo-muara-pos.png' }
+      ],
+      script: [
+        {
+          innerHTML: "try{if(localStorage.getItem('theme_mode')==='dark'){document.documentElement.classList.add('dark');var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.setAttribute('content','#0b1120');}}catch(e){}"
+        }
       ]
     }
   },

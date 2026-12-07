@@ -2,6 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    background-color: #0b1120;
+    color: #f1f5f9;
+  }
+
+  html.dark body {
+    background-color: #0b1120;
+    color: #f1f5f9;
+  }
+}
+
 @layer components {
   select {
     @apply appearance-none pr-8 bg-no-repeat;
@@ -9,4 +26,144 @@
     background-position: right 8px center;
     background-size: 16px;
   }
+
+  html.dark select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2394a3b8' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+  }
 }
+
+/* Global Dark Mode surface, border, text & semantic soft-tone tokens (:where keeps specificity low so explicit dark: utilities win) */
+:where(.dark) .bg-white { background-color: #111827; }
+:where(.dark) .bg-gray-50 { background-color: #0b1120; }
+:where(.dark) .bg-gray-50\/40 { background-color: rgba(30, 41, 59, 0.45); }
+:where(.dark) .bg-gray-50\/50 { background-color: rgba(30, 41, 59, 0.55); }
+:where(.dark) .bg-gray-50\/60 { background-color: rgba(30, 41, 59, 0.6); }
+:where(.dark) .bg-gray-50\/70 { background-color: rgba(30, 41, 59, 0.65); }
+:where(.dark) .bg-gray-50\/80 { background-color: rgba(30, 41, 59, 0.75); }
+:where(.dark) .bg-gray-100 { background-color: #1e293b; }
+:where(.dark) .bg-gray-200 { background-color: #334155; }
+
+:where(.dark) .hover\:bg-gray-50:hover { background-color: #1e293b; }
+:where(.dark) .hover\:bg-gray-100:hover { background-color: #334155; }
+:where(.dark) .hover\:bg-gray-200:hover { background-color: #475569; }
+:where(.dark) .focus\:bg-white:focus { background-color: #1e293b; }
+
+:where(.dark) .border-gray-100 { border-color: #1e293b; }
+:where(.dark) .border-gray-200 { border-color: #1f2937; }
+:where(.dark) .border-gray-200\/70 { border-color: rgba(51, 65, 85, 0.6); }
+:where(.dark) .border-gray-200\/80 { border-color: rgba(51, 65, 85, 0.7); }
+:where(.dark) .border-gray-200\/90 { border-color: rgba(51, 65, 85, 0.8); }
+:where(.dark) .border-gray-300 { border-color: #334155; }
+:where(.dark) .divide-gray-100 > :not([hidden]) ~ :not([hidden]) { border-color: #1e293b; }
+
+:where(.dark) .text-gray-900 { color: #f8fafc; }
+:where(.dark) .text-gray-800 { color: #e2e8f0; }
+:where(.dark) .text-gray-700 { color: #cbd5e1; }
+:where(.dark) .text-gray-600 { color: #94a3b8; }
+:where(.dark) .text-gray-500 { color: #94a3b8; }
+:where(.dark) .text-gray-400 { color: #64748b; }
+:where(.dark) .text-gray-300 { color: #475569; }
+
+/* Form inputs & selects */
+:where(.dark) input:not([type="checkbox"]):not([type="radio"]),
+:where(.dark) select,
+:where(.dark) textarea {
+  color: #f1f5f9;
+}
+
+:where(.dark) input::placeholder,
+:where(.dark) textarea::placeholder {
+  color: #64748b;
+}
+
+:where(.dark) input[type="date"],
+:where(.dark) input[type="datetime-local"] {
+  color-scheme: dark;
+}
+
+/* Soft semantic surfaces & badges */
+:where(.dark) .bg-primary-50 { background-color: rgba(16, 149, 148, 0.16); }
+:where(.dark) .bg-primary-50\/20 { background-color: rgba(16, 149, 148, 0.12); }
+:where(.dark) .bg-primary-50\/30 { background-color: rgba(16, 149, 148, 0.14); }
+:where(.dark) .bg-primary-50\/50 { background-color: rgba(16, 149, 148, 0.16); }
+:where(.dark) .bg-primary-50\/70 { background-color: rgba(16, 149, 148, 0.18); }
+:where(.dark) .bg-primary-100 { background-color: rgba(16, 149, 148, 0.24); }
+:where(.dark) .border-primary-100 { border-color: rgba(16, 149, 148, 0.28); }
+:where(.dark) .border-primary-200 { border-color: rgba(16, 149, 148, 0.35); }
+:where(.dark) .border-primary-300 { border-color: rgba(20, 184, 166, 0.45); }
+:where(.dark) .text-primary-600 { color: #2dd4bf; }
+:where(.dark) .text-primary-700 { color: #5eead4; }
+:where(.dark) .text-primary-700\/80 { color: rgba(94, 234, 212, 0.85); }
+:where(.dark) .text-primary-800 { color: #99f6e4; }
+:where(.dark) .text-primary-900 { color: #ccfbf1; }
+
+:where(.dark) .bg-emerald-50,
+:where(.dark) .bg-emerald-50\/70,
+:where(.dark) .bg-emerald-50\/80 { background-color: rgba(16, 185, 129, 0.14); }
+:where(.dark) .bg-emerald-100,
+:where(.dark) .bg-emerald-100\/80 { background-color: rgba(16, 185, 129, 0.22); }
+:where(.dark) .border-emerald-100 { border-color: rgba(16, 185, 129, 0.28); }
+:where(.dark) .border-emerald-200 { border-color: rgba(16, 185, 129, 0.35); }
+:where(.dark) .text-emerald-600 { color: #34d399; }
+:where(.dark) .text-emerald-700 { color: #6ee7b7; }
+:where(.dark) .text-emerald-800 { color: #a7f3d0; }
+:where(.dark) .text-emerald-900 { color: #d1fae5; }
+
+:where(.dark) .bg-green-50 { background-color: rgba(34, 197, 94, 0.14); }
+:where(.dark) .bg-green-100 { background-color: rgba(34, 197, 94, 0.22); }
+:where(.dark) .border-green-100 { border-color: rgba(34, 197, 94, 0.28); }
+:where(.dark) .text-green-600 { color: #4ade80; }
+:where(.dark) .text-green-700 { color: #86efac; }
+
+:where(.dark) .bg-purple-50,
+:where(.dark) .bg-purple-50\/70,
+:where(.dark) .bg-purple-50\/80 { background-color: rgba(168, 85, 247, 0.14); }
+:where(.dark) .bg-purple-100,
+:where(.dark) .bg-purple-100\/80 { background-color: rgba(168, 85, 247, 0.22); }
+:where(.dark) .border-purple-100 { border-color: rgba(168, 85, 247, 0.28); }
+:where(.dark) .text-purple-600 { color: #c084fc; }
+:where(.dark) .text-purple-700 { color: #d8b4fe; }
+:where(.dark) .text-purple-800 { color: #e9d5ff; }
+:where(.dark) .text-purple-900 { color: #f3e8ff; }
+
+:where(.dark) .bg-blue-50,
+:where(.dark) .bg-blue-50\/70 { background-color: rgba(59, 130, 246, 0.14); }
+:where(.dark) .bg-blue-100 { background-color: rgba(59, 130, 246, 0.22); }
+:where(.dark) .border-blue-100 { border-color: rgba(59, 130, 246, 0.28); }
+:where(.dark) .border-blue-200 { border-color: rgba(59, 130, 246, 0.35); }
+:where(.dark) .text-blue-600 { color: #60a5fa; }
+:where(.dark) .text-blue-700 { color: #93c5fd; }
+:where(.dark) .text-blue-800 { color: #bfdbfe; }
+:where(.dark) .text-blue-900 { color: #dbeafe; }
+
+:where(.dark) .bg-rose-50,
+:where(.dark) .bg-rose-50\/20,
+:where(.dark) .bg-rose-50\/70 { background-color: rgba(244, 63, 94, 0.14); }
+:where(.dark) .bg-rose-100 { background-color: rgba(244, 63, 94, 0.22); }
+:where(.dark) .bg-red-50 { background-color: rgba(239, 68, 68, 0.14); }
+:where(.dark) .bg-red-100 { background-color: rgba(239, 68, 68, 0.22); }
+:where(.dark) .border-rose-100 { border-color: rgba(244, 63, 94, 0.28); }
+:where(.dark) .border-rose-200 { border-color: rgba(244, 63, 94, 0.35); }
+:where(.dark) .text-rose-600,
+:where(.dark) .text-red-600 { color: #fb7185; }
+:where(.dark) .text-rose-700 { color: #fda4af; }
+:where(.dark) .text-rose-800 { color: #fecdd3; }
+:where(.dark) .text-rose-900 { color: #ffe4e6; }
+
+:where(.dark) .bg-amber-50 { background-color: rgba(245, 158, 11, 0.14); }
+:where(.dark) .bg-amber-100 { background-color: rgba(245, 158, 11, 0.22); }
+:where(.dark) .border-amber-200 { border-color: rgba(245, 158, 11, 0.35); }
+:where(.dark) .text-amber-600 { color: #fbbf24; }
+:where(.dark) .text-amber-700 { color: #fcd34d; }
+:where(.dark) .text-amber-800 { color: #fde68a; }
+
+:where(.dark) .bg-orange-50 { background-color: rgba(249, 115, 22, 0.14); }
+:where(.dark) .text-orange-600 { color: #fb923c; }
+:where(.dark) .text-orange-700 { color: #fdba74; }
+
+:where(.dark) .bg-teal-50 { background-color: rgba(20, 184, 166, 0.14); }
+:where(.dark) .text-teal-600 { color: #2dd4bf; }
+
+:where(.dark) .bg-cyan-50 { background-color: rgba(6, 182, 212, 0.14); }
+:where(.dark) .text-cyan-600 { color: #22d3ee; }
+:where(.dark) .text-cyan-700 { color: #67e8f9; }

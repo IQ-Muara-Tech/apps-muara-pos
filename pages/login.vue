@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen flex items-center justify-center p-4 sm:p-6">
     <div class="w-full max-w-md md:max-w-4xl">
-      <div class="bg-white rounded-3xl shadow-xl shadow-gray-200/70 border border-gray-100 overflow-hidden grid grid-cols-1 md:grid-cols-12">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-xl shadow-gray-200/70 dark:shadow-none border border-gray-100 dark:border-slate-800 overflow-hidden grid grid-cols-1 md:grid-cols-12 transition-colors">
         <!-- Desktop Brand Panel -->
         <div class="hidden md:flex md:col-span-5 relative overflow-hidden bg-gradient-to-br from-primary-600 via-primary-700 to-teal-900 text-white p-8 flex-col justify-between">
           <div class="pointer-events-none absolute -right-12 -top-12 w-48 h-48 rounded-full bg-white/10" />
@@ -46,7 +46,23 @@
         </div>
 
         <!-- Form Panel -->
-        <div class="md:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+        <div class="md:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-center relative">
+          <!-- Theme Toggle -->
+          <button
+            type="button"
+            @click="toggleTheme"
+            :aria-label="isDark ? 'Aktifkan Mode Terang' : 'Aktifkan Mode Gelap'"
+            :title="isDark ? 'Mode Terang' : 'Mode Gelap'"
+            class="absolute top-5 right-5 p-2 rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800 text-gray-600 dark:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors"
+          >
+            <svg v-if="isDark" class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg v-else class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
           <!-- Mobile Brand Header -->
           <div class="text-center mb-6 md:hidden">
             <div class="w-16 h-16 mx-auto mb-3 bg-primary-50 rounded-2xl p-1.5 flex items-center justify-center ring-1 ring-primary-100">
@@ -142,6 +158,7 @@
 definePageMeta({ layout: 'auth' })
 
 const auth = useAuthStore()
+const { isDark, toggleTheme } = useTheme()
 
 onMounted(() => {
   auth.hydrate()

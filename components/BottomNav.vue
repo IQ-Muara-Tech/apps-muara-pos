@@ -1,12 +1,12 @@
 <template>
-  <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white border-t border-gray-200 z-40 md:hidden">
+  <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-slate-800 z-40 md:hidden transition-colors">
     <div class="flex items-center justify-around py-2">
       <NuxtLink
         v-for="item in navItems"
         :key="item.to"
         :to="item.to"
         class="flex flex-col items-center gap-0.5 px-3 py-1 rounded-lg transition-colors"
-        :class="isActive(item.to) ? 'text-primary-600' : 'text-gray-400 hover:text-gray-600'"
+        :class="isActive(item.to) ? 'text-primary-600 dark:text-primary-400' : 'text-gray-400 dark:text-slate-500 hover:text-gray-600 dark:hover:text-slate-300'"
       >
         <component :is="item.icon" class="w-6 h-6" />
         <span class="text-xs font-medium">{{ item.label }}</span>
