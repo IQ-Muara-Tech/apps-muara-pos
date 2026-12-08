@@ -242,7 +242,7 @@
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-[11px] font-semibold text-gray-600 mb-1">Stok Awal / Masuk</label>
-              <div class="flex items-center border border-gray-200 rounded-xl overflow-hidden bg-gray-50/50 focus-within:ring-2 focus-within:ring-primary-500 focus-within:border-primary-500 focus-within:bg-white">
+              <div class="flex items-center border border-gray-200 rounded-xl overflow-hidden bg-gray-50/50 dark:bg-slate-800/60 focus-within:ring-2 focus-within:ring-primary-500 focus-within:border-primary-500 focus-within:bg-white dark:focus-within:bg-slate-800">
                 <button
                   v-if="isToday"
                   type="button"
@@ -274,7 +274,7 @@
 
             <div>
               <label class="block text-[11px] font-semibold text-gray-600 mb-1">Sisa Akhir</label>
-              <div class="flex items-center border border-gray-200 rounded-xl overflow-hidden bg-gray-50/50 focus-within:ring-2 focus-within:ring-primary-500 focus-within:border-primary-500 focus-within:bg-white">
+              <div class="flex items-center border border-gray-200 rounded-xl overflow-hidden bg-gray-50/50 dark:bg-slate-800/60 focus-within:ring-2 focus-within:ring-primary-500 focus-within:border-primary-500 focus-within:bg-white dark:focus-within:bg-slate-800">
                 <button
                   v-if="isToday"
                   type="button"
@@ -316,7 +316,7 @@
       </div>
 
       <!-- Sticky Save Footer -->
-      <div v-if="isToday && stockItems.length > 0" class="sticky bottom-16 md:bottom-4 z-20 pt-2">
+      <div v-if="isToday && stockItems.length > 0" class="sticky bottom-20 md:bottom-4 z-20 pt-2">
         <button
           @click="handleSave"
           :disabled="!canSave || saving"

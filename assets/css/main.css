@@ -47,6 +47,7 @@
 :where(.dark) .hover\:bg-gray-100:hover { background-color: #334155; }
 :where(.dark) .hover\:bg-gray-200:hover { background-color: #475569; }
 :where(.dark) .focus\:bg-white:focus { background-color: #1e293b; }
+:where(.dark) .focus-within\:bg-white:focus-within { background-color: #1e293b; }
 
 :where(.dark) .border-gray-100 { border-color: #1e293b; }
 :where(.dark) .border-gray-200 { border-color: #1f2937; }
@@ -69,6 +70,7 @@
 :where(.dark) select,
 :where(.dark) textarea {
   color: #f1f5f9;
+  color-scheme: dark;
 }
 
 :where(.dark) input::placeholder,

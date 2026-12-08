@@ -45,7 +45,7 @@
                 v-model="search"
                 type="text"
                 placeholder="Cari nama produk..."
-                class="w-full pl-10 pr-9 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none bg-gray-50 focus:bg-white transition-colors"
+                class="w-full pl-10 pr-9 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none bg-gray-50 dark:bg-slate-800/70 focus:bg-white dark:focus:bg-slate-800 transition-colors"
               />
               <button
                 v-if="search"
